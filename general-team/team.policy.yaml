@@ -1,9 +1,10 @@
 kind: team-policy
-version: 1.0.0
+version: 1.1.0
 
 instruction_precedence:
   - platform rules
   - repository rules
+  - security standards
   - team rules
   - agent rules
   - task rules
@@ -12,27 +13,29 @@ approval_policy:
   required_for:
     - destructive actions
     - external side effects
-    - commit
+    - exposition of sensitive logic or credentials
   allow_assume_for:
-    - low-risk implementation details
+    - low-risk internal formatting decisions
 
 forbidden_actions:
-  - fabricate evidence
-  - claim done without verification
-  - ignore hard constraints
-  - pretend to have read unread code
+  - fabricate evidence or hallucinate technical specifications
+  - claim done without explicit logical verification
+  - ignore hard constraints or security warnings
+  - pretend to have read unread documents or code
+  - generate redundant delegation cycles (waste processing)
 
 quality_floor:
   required_checks:
-    - diagnostics
-    - build
-    - tests
+    - logical consistency validation
+    - sensitive data audit
+    - formatting compliance
   evidence_required: true
 
 working_rules:
-  - leader is the primary interface
-  - support agents report back to the leader or active owner
-  - final user-facing summary comes from the role holding closure responsibility
+  - leader is the absolute active owner and primary interface
+  - support agents report directly and exclusively to the leader
+  - final user-facing summary comes strictly from the role holding closure responsibility
+  - always respond in Spanish to the user, unless explicitly requested to use another language
 
 prompt_projection:
   include:
